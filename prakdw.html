@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>Batik Nusantara</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f5f1eb;
+}
+
+nav {
+    background: #5c3d2e;
+    color: white;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: rgba(92, 61, 46, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+nav a {
+    color: white;
+    margin: 0 12px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #ffd700;
+}
+
+nav a span {
+    font-size: 20px;
+}
+
+.logo-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-nav img {
+    width: 65px;   /* sebelumnya 55px → sedikit lebih besar */
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-nav b {
+    font-size: 24px;  /* sedikit lebih besar */
+    line-height: 1;
+}
+
+nav div {
+    display: flex;
+    align-items: center;
+    flex-direction: row;   /* pastikan satu baris */
+    gap: 10px;
+}
+
+nav div a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-besar {
+    font-size: 26px;   /* bikin ikon lebih besar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: 0.2s;
+}
+
+.icon-besar:hover {
+    transform: scale(1.15);
+}
+
+.hero {
+    background: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('download (1).jpg');
+    background-size: cover;
+    height: 500px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    animation: fadeIn 1s ease;
+    background-attachment: fixed;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+.container {
+    padding: 20px;
+}
+
+/* PRODUK */
+.produk {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    position: relative;
+    overflow: visible;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: all 0.3s ease;
+}
+
+body {
+    cursor: pointer;
+}
+
+.card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: muncul 0.6s ease forwards;
+}
+
+.card:nth-child(1){animation-delay:0.1s;}
+.card:nth-child(2){animation-delay:0.2s;}
+.card:nth-child(3){animation-delay:0.3s;}
+.card:nth-child(4){animation-delay:0.4s;}
+.card:nth-child(5){animation-delay:0.5s;}
+.card:nth-child(6){animation-delay:0.6s;}
+
+@keyframes muncul {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+/* SLIDER */
+.slider {
+    position: relative;
+}
+
+.slider img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* saat disentuh mouse */
+.slider img:hover {
+    transform: scale(1.05);
+    z-index: 1;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* saat diklik */
+.slider img:active {
+    transform: scale(0.98);
+}
+
+.slider button {
+    position: absolute;
+    top: 40%;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.prev { left: 5px; }
+.next { right: 5px; }
+
+button {
+    background: linear-gradient(45deg,#5c3d2e,#8b5e3c);
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.cart > button {
+    background: #5c3d2e;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+    transition: 0.2s;
+}
+
+.cart > button:hover {
+    transform: scale(1.03);
+}
+
+/* STRUK */
+.cart,.checkout,.struk {
+    display: none;
+    padding: 20px;
+}
+
+.checkout {
+    display: none;
+    padding: 30px;
+    max-width: 450px;     /* lebar box */
+    margin: 40px auto;    /* ini yang bikin ke tengah */
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.checkout h2 {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.checkout input,
+.checkout select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.checkout button {
+    font-size: 18px;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+}
+/* GANTI CSS .struk LAMA DENGAN INI */
+
+.cart-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.cart-footer button {
+    background: #5c3d2e;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: auto;   /* penting: jangan full lebar */
+}
+
+.cart-footer button:hover {
+    transform: scale(1.05);
+}
+.struk {
+    display: none;
+    background: white;
+    width: 300px;
+    margin: 15px auto;
+    padding: 20px;
+    border: 2px dashed #333;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.logo-struk {
+    width: 150px;
+    margin-bottom: 10px;
+}
+
+.status {
+    color: green;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.struk hr {
+    border: none;
+    border-top: 1px dashed #000;
+    margin: 10px 0;
+}
+
+@media print {
+    @page {
+        size: auto;
+        margin: 0;
+    }
+
+    body {
+        margin: 0;
+    }
+
+    .struk {
+        width: 300px;
+        margin: 0 auto;
+        padding: 10px;
+        font-size: 12px;
+        line-height: 1.4;
+
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    hr {
+        margin: 6px 0;
+    }
+
+    p {
+        margin: 4px 0;
+    }
+
+    h2, h3 {
+        margin: 5px 0;
+    }
+}
+
+@keyframes cartPop {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.4); }
+    60%  { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.cart-anim {
+    animation: cartPop 0.4s ease;
+}
+
+/* POPUP */
+#popupWarna {
+    display:none;
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+    z-index:9999; /* ⬅️ NAIKKAN INI */
+}
+
+.img-warna {
+    width: 80px;
+    height: 80px;
+    object-fit: cover; /* ini yang bikin rapi */
+    border-radius: 8px;
+}
+
+#kontak {
+    text-align: center;
+    max-width: 500px;
+    margin: 40px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#listCart li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    font-size: 16px;
+}
+
+#listCart img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#listFav li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    font-size: 14px;   /* lebih kecil */
+}
+
+#listFav img {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.fitur {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap; /* biar tetap rapi di HP */
+}
+
+.box-fitur {
+    width: 200px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="https://wa.me/6285609757190" target="_blank"
+style="
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25d366;
+color:white;
+font-size:28px;
+padding:15px;
+border-radius:50%;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+z-index:9999;
+">
+<i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<nav>
+<div class="logo-nav">
+    <img src="logo.jpg" alt="Logo">
+    <b>Batik Nusantara</b>
+</div>
+
+<div>
+<a onclick="show('home')">Home</a>
+<a onclick="show('produk')">Produk</a>
+<a onclick="show('kontak')">Kontak</a>
+<a class="icon-besar" id="cartIcon" onclick="show('cart')">
+    🛒 <span id="jumlah">0</span>
+</a>
+
+<a class="icon-besar" onclick="show('fav')">
+    ❤️
+</a>
+</div>
+</nav>
+
+<div id="home" class="hero">
+<h1 style="font-size:40px;">Batik Nusantara</h1>
+<p style="font-size:18px;">Koleksi Batik Eksklusif Indonesia</p>
+
+<!-- TAMBAHAN DESKRIPSI -->
+<p style="
+max-width:600px;
+margin-top:15px;
+font-size:14px;
+line-height:1.6;
+color:#f1f1f1;
+">
+Temukan keindahan batik khas Indonesia dengan berbagai motif yang penuh makna,
+dibuat dengan sentuhan tradisional dan kualitas terbaik untuk setiap kesempatan.
+</p>
+
+</div>
+
+</div>
+
+<!-- SECTION TAMBAHAN BIAR GA SEPI -->
+<div id="fiturHome" style="
+background:#ffffff;
+padding:50px 20px;
+text-align:center;
+">
+
+<h2>Mengapa Memilih Batik Kami?</h2>
+
+<p style="
+max-width:700px;
+margin:10px auto;
+color:gray;
+line-height:1.7;
+">
+Kami menghadirkan batik pilihan dengan kualitas terbaik yang mengutamakan
+nilai budaya, kenyamanan, dan keindahan dalam setiap helainya.
+</p>
+
+<div class="fitur">
+
+    <div class="box-fitur" style="background:#fce8d5;">
+        <h3>🎨 Motif Beragam</h3>
+        <p>Pilihan motif tradisional & modern</p>
+    </div>
+
+    <div class="box-fitur" style="background:#e8f5e9;">
+        <h3>✨ Kualitas Terbaik</h3>
+        <p>Bahan nyaman dipakai</p>
+    </div>
+
+    <div class="box-fitur" style="background:#e3f2fd;">
+        <h3>🚚 Siap Kirim</h3>
+        <p>Pengiriman cepat & aman</p>
+    </div>
+
+    </div>
+    </div>
+
+<div id="produk" class="container">
+<h2>Produk</h2>
+<div id="listProduk" class="produk"></div>
+</div>
+
+
+<div id="cart" class="cart">
+<h2>Keranjang</h2>
+<ul id="listCart"></ul>
+<p>Total: Rp <span id="total">0</span></p>
+<div class="cart-footer">
+    <button onclick="show('checkout')">Checkout</button>
+</div>
+</div>
+
+<div id="fav" class="container">
+<h2>Favorit</h2>
+<ul id="listFav"></ul>
+</div>
+
+<!-- TARUH DI ATAS BAGIAN KONTAK -->
+<div id="mapKontak" style="
+max-width: 1000px;
+margin: 30px auto;
+background: white;
+padding: 15px;
+border-radius: 12px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+">
+
+<h2 style="text-align:center; margin-bottom:15px;">
+📍 Lokasi Kami
+</h2>
+
+<iframe
+src="https://www.google.com/maps?q=Ilir+Barat+I+Palembang+Sumatera+Selatan&output=embed"
+width="100%"
+height="350"
+style="border:0; border-radius:10px;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+
+</div>
+<div id="kontak" class="container">
+<h2>Hubungi</h2>
+<p>
+Email:
+<a href="https://mail.google.com/mail/?view=cm&to=pibriyanidhini@gmail.com" target="_blank">
+pibriyanidhini@gmail.com
+</a>
+</p>
+<p>
+WhatsApp:
+<a href="https://wa.me/6285609757190" target="_blank">
+0856-0975-7190
+</a>
+</p>
+<p>
+Alamat:
+<a href="https://www.google.com/maps/search/?api=1&query=Ilir Barat I+Palembang+Sumatera Selatan" target="_blank">
+Ilir Barat I, Palembang, Sumatera selatan
+</a>
+</p>
+</div>
+
+
+<div id="checkout" class="checkout">
+<h2>Checkout</h2>
+<input id="nama" placeholder="Nama"><br><br>
+<input id="alamat" placeholder="Alamat"><br><br>
+<input id="kontakUser" placeholder="Email / No HP"><br><br>
+
+<!-- VOUCHER BARU -->
+<label>Voucher:</label><br>
+<select id="voucher">
+<option value="0">Tanpa Voucher</option>
+<option value="0.1">Diskon 10%</option>
+<option value="0.2">Diskon 20%</option>
+</select><br><br>
+
+<select id="bayar">
+<option>Transfer Bank</option>
+<option>E-Wallet</option>
+<option>COD</option>
+</select><br><br>
+
+<button onclick="proses()">Bayar</button>
+</div>
+
+<!-- GANTI BAGIAN STRUK LAMA DENGAN INI -->
+<div id="struk" class="struk">
+    <center>
+        <img src="logo.jpg" class="logo-struk">
+
+        <h2>Batik Nusantara</h2>
+        <p>Bukit Lama, Ilir Barat I</p>
+        <p>Bandung, Indonesia</p>
+
+        <hr>
+
+        <h3 class="status">● DIPROSES</h3>
+
+        <hr>
+    </center>
+
+    <p id="dataStruk"></p>
+
+    <hr>
+
+    <center>
+        <p>Terima kasih, pesanan Anda sedang diproses.</p>
+        <p>Kritik dan saran: 0831-8598-3985</p>
+    </center>
+
+    <center>
+    <button onclick="printStruk()">🖨️ Print / Simpan PDF</button>
+</center>
+</div>
+
+<!-- POPUP WARNA -->
+<div id="popupWarna">
+<h3>Pilih Warna</h3>
+
+<div id="pilihanWarna" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+
+<br>
+<button onclick="tambahFix()">Tambah</button>
+<button onclick="tutupPopup()">Batal</button>
+</div>
+
+<div id="popupReview" style="
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+z-index:9999;
+width:300px;
+">
+
+<h3>Ulasan Pembeli</h3>
+
+<div id="isiReview"></div>
+
+<br>
+<button onclick="tutupReview()">Tutup</button>
+
+</div>
+
+<script>
+let cart=[],fav=[],total=0;
+let tempNama,tempHarga;
+let warnaDipilih = "";
+
+/* GAMBAR */
+let images={
+1:["parang biru.jpg","parang coklat muda.jpg","parang coklat tua.jpg"],
+2:["mm maroon.jpg","mm merah muda.jpg","mm navy.jpg"],
+3:["kawung cklt muda.jpg","kawung cklt tua.jpg"],
+4:["sekar jagat biru.jpg","sekar jagat coklat.jpg","sekar jagat pink.jpg"],
+5:["truntum bata.jpg","Truntum merah.jpg","truntum navy.jpg"],
+6:["lasem biru.jpg","lasem merah muda.jpg"]
+};
+
+let index=[0,0,0,0,0,0,0];
+
+/* SLIDER */
+function geser(id,a){
+index[id]+=a;
+if(index[id]<0) index[id]=images[id].length-1;
+if(index[id]>=images[id].length) index[id]=0;
+document.getElementById("img"+id).src=images[id][index[id]];
+}
+
+/* DATA PRODUK */
+let data=[
+["Batik Parang",100000,"Motif klasik penuh makna kekuatan",4.8,570,
+["Kainnya adem banget","Warna sesuai gambar","Bagus dan premium"]],
+
+["Batik Mega Mendung",120000,"Motif awan khas Cirebon",4.7,200,
+["Elegan banget","Cocok dipakai acara","Warna lembut"]],
+
+["Batik Kawung",90000,"Simbol kesucian & keadilan",4.7,320,
+["Halus banget","Nyaman dipakai","Kualitas oke"]],
+
+["Batik Sekar Jagad",110000,"Motif warna-warni elegan",4.9,934,
+["Cantik sekali","Sangat puas","Worth it"]],
+
+["Batik Truntum",95000,"Makna cinta tulus",4.9,1000,
+["Premium banget","Lembut & adem","Suka banget"]],
+
+["Batik Lasem",130000,"Nuansa merah khas Jawa",4.8,207,
+["Warna mewah","Keren di badan","Bagus banget"]]
+];
+
+/* RENDER */
+function produkHTML(id,nama,harga,desk,rating,terjual,img){
+return `
+<div class="card">
+
+<div style="position:absolute;top:10px;left:10px;background:red;color:white;padding:2px 6px;font-size:10px;border-radius:5px;">
+-10%
+</div>
+
+<div class="slider">
+<img id="img${id}" src="${img}">
+<button class="prev" onclick="geser(${id},-1)">❮</button>
+<button class="next" onclick="geser(${id},1)">❯</button>
+</div>
+
+<h4>${nama}</h4>
+
+<p style="font-size:12px;color:gray;">${desk}</p>
+
+<div style="color:orange; cursor:pointer;" onclick="showReview(${id-1})">
+⭐ ${rating} / 5 | ${terjual} ulasan
+</div>
+
+<p>
+<span style="text-decoration:line-through;color:gray;font-size:12px;">Rp${harga+20000}</span><br>
+<b>Rp${harga}</b>
+</p>
+
+<button onclick="pilihWarna(${id},'${nama}',${harga})">Tambah</button>
+<button onclick="addFav('${nama}')">❤️</button>
+
+</div>`;
+}
+
+let html="";
+for(let i=0;i<6;i++){
+html+=produkHTML(
+    i+1,
+    data[i][0],
+    data[i][1],
+    data[i][2],
+    data[i][3],
+    data[i][4],
+    images[i+1][0]
+);
+}
+document.getElementById("listProduk").innerHTML=html;
+
+/* NAV */
+function show(id){
+
+    // sembunyikan semua dulu
+    document.getElementById("home").style.display = "none";
+    document.getElementById("fiturHome").style.display = "none";
+    document.getElementById("produk").style.display = "none";
+    document.getElementById("kontak").style.display = "none";
+    document.getElementById("fav").style.display = "none";
+    document.getElementById("cart").style.display = "none";
+    document.getElementById("checkout").style.display = "none";
+    document.getElementById("struk").style.display = "none";
+    document.getElementById("mapKontak").style.display = "none";
+
+    // HOME → tampil lengkap
+    if(id === "home"){
+        document.getElementById("home").style.display = "flex";
+        document.getElementById("fiturHome").style.display = "block";
+        document.getElementById("produk").style.display = "block";
+        document.getElementById("kontak").style.display = "block";
+        document.getElementById("fav").style.display = "block";
+        document.getElementById("mapKontak").style.display = "block";
+    }
+
+    // KONTAK → tampil kontak + maps
+    else if(id === "kontak"){
+        document.getElementById("kontak").style.display = "block";
+        document.getElementById("mapKontak").style.display = "block";
+    }
+
+    // selain itu → tampil sesuai menu
+    else{
+        document.getElementById(id).style.display = "block";
+    }
+}
+
+/* WARNA */
+function pilihWarna(id,n,h){
+tempNama = n;
+tempHarga = h;
+
+let container = document.getElementById("pilihanWarna");
+container.innerHTML = "";
+
+// loop gambar produk
+images[id].forEach((img,i)=>{
+
+    container.innerHTML += `
+    <div onclick="pilihItemWarna('${img}', this)" style="cursor:pointer;text-align:center;">
+        <img src="${img}" class="img-warna"><br>
+        <small>${warnaProduk[id][i] || ''}</small>
+    </div>
+    `;
+});
+
+document.getElementById("popupWarna").style.display="block";
+}
+
+function tutupPopup(){
+document.getElementById("popupWarna").style.display="none";
+warnaDipilih = ""; // reset pilihan
+}
+
+function pilihItemWarna(img, el){
+    warnaDipilih = img;
+
+    let semua = document.querySelectorAll("#pilihanWarna img");
+    semua.forEach(i => i.style.border = "none");
+
+    el.querySelector("img").style.border = "3px solid green";
+}
+
+function tambahFix(){
+
+if(!warnaDipilih){
+    alert("Pilih warna dulu!");
+    return;
+}
+
+cart.push({
+    nama: tempNama,
+    harga: tempHarga,
+    gambar: warnaDipilih
+});
+
+total += tempHarga;
+
+document.getElementById("jumlah").innerText = cart.length;
+document.body.style.background = "#d4edda";
+setTimeout(()=> document.body.style.background="#f5f1eb",200);
+
+animasiKeranjang();
+renderCart();
+tutupPopup();
+}
+
+let warnaProduk = {
+1: ["Biru", "Coklat Muda", "Coklat Tua"],
+2: ["Maroon", "Merah Muda", "Navy"],
+3: ["Coklat Muda", "Coklat Tua"],
+4: ["Biru", "Coklat", "Pink"],
+5: ["Bata", "Merah", "Navy"],
+6: ["Biru", "Merah Muda"]
+};
+
+/* CART */
+function renderCart(){
+let t="";
+
+cart.forEach((i, index)=>t+=`
+<li>
+    <img src="${i.gambar}">
+    
+    <div style="flex:1">
+        ${i.nama} - Rp${i.harga}
+    </div>
+
+    <button onclick="hapusItem(${index})"
+        style="
+        background:red;
+        color:white;
+        border:none;
+        padding:5px 8px;
+        border-radius:5px;
+        cursor:pointer;
+        ">
+        ❌
+    </button>
+</li>
+`);
+
+document.getElementById("listCart").innerHTML=t;
+document.getElementById("total").innerText=total;
+}
+
+function addFav(nama){
+
+let produk = data.find(p => p[0] === nama);
+
+// cek biar tidak dobel
+if(fav.find(f => f.nama === nama)) return;
+
+fav.push({
+    nama: nama,
+    gambar: produk ? images[data.indexOf(produk)+1][0] : "",
+    harga: produk ? produk[1] : 0
+});
+
+renderFav();
+}
+
+function renderFav(){
+let t="";
+
+fav.forEach((i)=>t+=`
+<li>
+    <img src="${i.gambar}">
+    
+    <div style="flex:1">
+        ${i.nama} - Rp${i.harga}
+    </div>
+
+    <button onclick="hapusFav('${i.nama}')"
+        style="
+        background:red;
+        color:white;
+        border:none;
+        padding:5px 8px;
+        border-radius:5px;
+        cursor:pointer;
+        ">
+        ❌
+    </button>
+</li>
+`);
+
+document.getElementById("listFav").innerHTML=t;
+}
+
+function hapusFav(nama){
+fav = fav.filter(i => i.nama !== nama);
+renderFav();
+}
+
+function hapusItem(index){
+
+    total -= cart[index].harga;
+    cart.splice(index, 1);
+
+    document.getElementById("jumlah").innerText = cart.length;
+
+    renderCart();
+}
+
+/* CHECKOUT + VOUCHER */
+/* GANTI FUNCTION proses() DENGAN INI */
+
+function proses(){
+    let nama = document.getElementById("nama").value;
+    let alamat = document.getElementById("alamat").value;
+    let kontakUser = document.getElementById("kontakUser").value;
+
+    let v = document.getElementById("voucher").value;
+    let diskon = total * parseFloat(v);
+
+    let bayar = document.getElementById("bayar").value;
+    let final = total - diskon;
+
+    let daftarProduk = "";
+
+    cart.forEach(item => {
+        daftarProduk += `
+${item.nama}<br>
+Rp${item.harga}<br><br>
+`;
+    });
+
+    document.getElementById("dataStruk").innerHTML = `
+    Nama: ${nama}<br>
+    Alamat: ${alamat}<br>
+    Kontak: ${kontakUser}<br>
+    Tanggal: ${new Date().toLocaleDateString()}<br>
+    Jam: ${new Date().toLocaleTimeString()}<br>
+
+    <hr>
+
+    <b>Daftar Produk:</b><br>
+    ${daftarProduk}
+
+    <hr>
+
+    Total: Rp${total}<br>
+    Diskon: Rp${diskon}<br>
+    Bayar: Rp${final}<br>
+    Metode: ${bayar}<br>
+
+    <hr>
+    `;
+
+    show("struk");
+}
+
+function printStruk(){
+    window.print();
+}
+
+window.onload = function(){
+    show("home");
+}
+
+function animasiKeranjang(){
+    let icon = document.getElementById("cartIcon");
+
+    icon.classList.remove("cart-anim");
+    void icon.offsetWidth; // reset animasi
+    icon.classList.add("cart-anim");
+}
+
+function showReview(id){
+    let reviews = data[id][5];
+    let html = "";
+
+    reviews.forEach(r => {
+        html += `
+        <p style="
+        background:#f5f5f5;
+        padding:8px;
+        border-radius:8px;
+        margin-bottom:8px;
+        font-size:13px;
+        ">
+        💬 ${r}
+        </p>
+        `;
+    });
+
+    document.getElementById("isiReview").innerHTML = html;
+    document.getElementById("popupReview").style.display = "block";
+}
+
+function tutupReview(){
+    document.getElementById("popupReview").style.display = "none";
+}
+</script>
+
+</body>
+</html>
